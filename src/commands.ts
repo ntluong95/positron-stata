@@ -6,6 +6,7 @@ import { getWorkingDirectoryForFile } from './configuration';
 import { StataRuntimeManager } from './runtime-manager';
 import { StataServerManager } from './server-manager';
 import { StataSession } from './session';
+import { getNextQuartoStataChunkStart, getQuartoStataChunkBounds } from './quarto-chunks';
 import { getStataSectionRange } from './stata-sections';
 import { getNextStataExecutablePosition, getStataBlockBounds } from './stata-selection';
 import { StataVariableManager } from './variable-manager';
@@ -52,7 +53,19 @@ function isStataEditor(editor: vscode.TextEditor | undefined): editor is vscode.
 		return true;
 	}
 
-	return /\.(do|ado|doh|mata)$/i.test(editor.document.uri.fsPath);
+	if (/\.(do|ado|doh|mata)$/i.test(editor.document.uri.fsPath)) {
+		return true;
+	}
+
+	return isQuartoEditor(editor);
+}
+
+function isQuartoDocument(document: vscode.TextDocument): boolean {
+	return document.languageId === 'quarto' || /\.qmd$/i.test(document.uri.fsPath);
+}
+
+function isQuartoEditor(editor: vscode.TextEditor | undefined): boolean {
+	return !!editor && isQuartoDocument(editor.document);
 }
 
 function getDocumentLines(document: vscode.TextDocument): string[] {
@@ -72,12 +85,35 @@ function getSelectionEndLine(selection: vscode.Selection): number {
 	return selection.end.line;
 }
 
+function getQuartoChunkTarget(editor: vscode.TextEditor, lines: readonly string[]): EditorCommandTarget | undefined {
+	const chunkBounds = getQuartoStataChunkBounds(lines, editor.selection.active.line);
+	if (!chunkBounds) {
+		return undefined;
+	}
+
+	const start = new vscode.Position(chunkBounds.startLine, 0);
+	const end = editor.document.lineAt(chunkBounds.endLine).range.end;
+	return {
+		code: editor.document.getText(new vscode.Range(start, end)),
+		endLine: chunkBounds.endLine,
+	};
+}
+
 function getSelectionOrCurrentCommand(editor: vscode.TextEditor, lines: readonly string[]): EditorCommandTarget {
 	if (!editor.selection.isEmpty) {
 		return {
 			code: editor.document.getText(editor.selection),
 			endLine: getSelectionEndLine(editor.selection),
 		};
+	}
+
+	if (isQuartoEditor(editor)) {
+		const chunkTarget = getQuartoChunkTarget(editor, lines);
+		if (chunkTarget) {
+			return chunkTarget;
+		}
+
+		return { code: '', endLine: editor.selection.active.line };
 	}
 
 	const { startLine, endLine } = getStataBlockBounds(lines, editor.selection.active.line);
@@ -95,6 +131,10 @@ function getSelectionOrCurrentSection(editor: vscode.TextEditor, lines: readonly
 			code: editor.document.getText(editor.selection),
 			endLine: getSelectionEndLine(editor.selection),
 		};
+	}
+
+	if (isQuartoEditor(editor)) {
+		return getSelectionOrCurrentCommand(editor, lines);
 	}
 
 	const activeLine = editor.selection.active.line;
@@ -171,6 +211,14 @@ async function executeEditorCommand(
 		return;
 	}
 
+	if (isQuartoEditor(editor)) {
+		const nextChunkLine = getNextQuartoStataChunkStart(lines, commandTarget.endLine);
+		if (nextChunkLine !== undefined) {
+			moveCursor(editor, nextChunkLine, 0);
+		}
+		return;
+	}
+
 	const nextPosition = getNextStataExecutablePosition(lines, commandTarget.endLine);
 	if (nextPosition) {
 		moveCursor(editor, nextPosition.line, nextPosition.character);
@@ -231,7 +279,7 @@ export function registerCommands(
 	context.subscriptions.push(
 		vscode.commands.registerCommand('positronStata.runFile', async () => {
 			const editor = vscode.window.activeTextEditor;
-			if (!isStataEditor(editor)) {
+			if (!isStataEditor(editor) || isQuartoEditor(editor)) {
 				vscode.window.showWarningMessage('Open a Stata source file to run the current file.');
 				return;
 			}
