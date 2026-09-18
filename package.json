@@ -173,20 +173,20 @@
       ],
       "editor/title/run": [
         {
-          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata",
+          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata || editorLangId == quarto || resourceExtname == .qmd",
           "command": "positronStata.runSelectionAndAdvance",
           "group": "navigation",
           "order": 0,
           "icon": "$(play)"
         },
         {
-          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata",
+          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata || editorLangId == quarto || resourceExtname == .qmd",
           "command": "positronStata.runFile",
           "group": "navigation",
           "order": 2
         },
         {
-          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata",
+          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata || editorLangId == quarto || resourceExtname == .qmd",
           "command": "positronStata.runSection",
           "group": "navigation",
           "order": 1
@@ -195,28 +195,28 @@
       "editor/actions/left": [
         {
           "command": "positronStata.toggleOutline",
-          "when": "editorLangId == stata || resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata",
+          "when": "editorLangId == stata || resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == quarto || resourceExtname == .qmd",
           "group": "navigation@45"
         }
       ],
       "editor/context": [
         {
-          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata",
+          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata || editorLangId == quarto || resourceExtname == .qmd",
           "command": "positronStata.runSelection",
           "group": "1_stata"
         },
         {
-          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata",
+          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata || editorLangId == quarto || resourceExtname == .qmd",
           "command": "positronStata.runFile",
           "group": "1_stata"
         },
         {
-          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata",
+          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata || editorLangId == quarto || resourceExtname == .qmd",
           "command": "positronStata.runSection",
           "group": "1_stata"
         },
         {
-          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata",
+          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata || editorLangId == quarto || resourceExtname == .qmd",
           "command": "positronStata.stopExecution",
           "group": "1_stata"
         },
@@ -226,12 +226,12 @@
           "group": "1_stata"
         },
         {
-          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata",
+          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata || editorLangId == quarto || resourceExtname == .qmd",
           "command": "positronStata.refreshAutocompleteVariables",
           "group": "1_stata"
         },
         {
-          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata",
+          "when": "resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == stata || editorLangId == quarto || resourceExtname == .qmd",
           "command": "positronStata.restartSession",
           "group": "1_stata"
         }
@@ -242,31 +242,31 @@
         "command": "positronStata.runSelectionAndAdvance",
         "key": "ctrl+enter",
         "mac": "cmd+enter",
-        "when": "editorTextFocus && (editorLangId == stata || resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata)"
+        "when": "editorTextFocus && (editorLangId == stata || resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == quarto || resourceExtname == .qmd)"
       },
       {
         "command": "positronStata.runSelectionAndAdvance",
         "key": "ctrl+shift+enter",
         "mac": "cmd+shift+enter",
-        "when": "editorTextFocus && (editorLangId == stata || resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata)"
+        "when": "editorTextFocus && (editorLangId == stata || resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == quarto || resourceExtname == .qmd)"
       },
       {
         "command": "positronStata.runFile",
         "key": "ctrl+shift+d",
         "mac": "cmd+shift+d",
-        "when": "editorTextFocus && (editorLangId == stata || resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata)"
+        "when": "editorTextFocus && (editorLangId == stata || resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == quarto || resourceExtname == .qmd)"
       },
       {
         "command": "positronStata.runSection",
         "key": "ctrl+d",
         "mac": "cmd+d",
-        "when": "editorTextFocus && (editorLangId == stata || resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata)"
+        "when": "editorTextFocus && (editorLangId == stata || resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == quarto || resourceExtname == .qmd)"
       },
       {
         "command": "positronStata.stopExecution",
         "key": "ctrl+shift+c",
         "mac": "cmd+shift+c",
-        "when": "editorTextFocus && (editorLangId == stata || resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata)"
+        "when": "editorTextFocus && (editorLangId == stata || resourceExtname == .do || resourceExtname == .ado || resourceExtname == .doh || resourceExtname == .mata || editorLangId == quarto || resourceExtname == .qmd)"
       }
     ],
     "configuration": {
