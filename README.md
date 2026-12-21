@@ -61,4 +61,4 @@ On first launch the extension can provision its own Python environment via [`pyt
 
 ## Attribution And Licensing
 
-This project intentionally reuses upstream logic from `hanlulong/stata-mcp`.
+This project is licensed under the [MIT License](./LICENSE). It intentionally reuses upstream logic from [`hanlulong/stata-mcp`](https://github.com/hanlulong/stata-mcp), whose MIT copyright notice (`Copyright (c) 2025 Lu Han`) and permission notice are preserved in [`LICENSE`](./LICENSE).
